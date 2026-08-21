@@ -12,8 +12,6 @@
 
 <script src="main.js" defer></script>
 
-
-
 </head>
 
 
@@ -28,7 +26,7 @@
         <circle id="progressCircle" cx="100" cy="100" r="86"></circle>
       </svg>
       <div class="loader-center">
-        <div class="loader-mark" id="loaderMark"> Portfolio</div>
+        <div class="loader-mark" id="loaderMark"> </div>
         <div class="loader-pct" id="loaderPct">0</div>
       </div>
     </div>
@@ -37,21 +35,24 @@
   <div id="hero">
     <nav class="nav">
       <div>Natalie Alvarenga</div>
-      <div><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></div>
-    </nav>
+<div>
+    <a href="events.html">Events</a>
+    <a href="photo.html">Photo</a>
+    <a href="film.html">Film</a>
+</div>    </nav>
 
     <div class="hero-grid">
       <div class="hero-text">
-        <div class="eyebrow">Art direction · Photography · Event Coordination</div>
+        <div class="eyebrow">Art direction · Photography · Event Management</div>
         <h1>
           <span class="word"><span>Natalie</span></span><br>
           <span class="word"><span>Studio</span></span>
         </h1>
         <p class="tagline">
 
-         Working across production, blending event coordination, art direction, and photography into a seamless practice. With experience across high‑profile fashion, beauty, and entertainment projects. Collaborating with cleints like CFDA, Es Devlin, Moët, TikTok, Roku and Ebay.</p>
+         Working across production, blending event management, project coordination, art direction, and photography. Experienced in high‑profile fashion, beauty, and entertainment projects while collaborating with cleints like CFDA, Es Devlin, TikTok, and Roku.</p>
          
-        <div class="hero-footer">NYC / 2026</div>
+        <div class="hero-footer"> </div>
       </div>
 
 
@@ -69,18 +70,7 @@
             <button class="carrow" id="nextBtn" aria-label="Next image">→</button>
  
 
-     <!-- <div class="carousel-controls">
-        <div class="carousel-count" id="carouselCount">01 — 05</div>
-        <div class="carousel-dots" id="carouselDots"></div>
-        <div class="carousel-arrows">
-            <button class="carrow" id="prevBtn">←</button>
-            <button class="carrow" id="nextBtn">→</button>
-        </div>
-    </div>
-</div> -->
-
-<script src="carousel.js"></script>
-
+  
           </div>
         </div>
       </div>
@@ -89,116 +79,5 @@
 
 
 
-
-
-
-<script>
-  // ---------- loader ----------
-  const progressCircle = document.getElementById('progressCircle');
-  const R = 86;
-  const CIRC = 2 * Math.PI * R;
-  progressCircle.style.strokeDasharray = CIRC;
-  progressCircle.style.strokeDashoffset = CIRC;
-
-  const loaderPct = document.getElementById('loaderPct');
-  const loaderMark = document.getElementById('loaderMark');
-  const loader = document.getElementById('loader');
-  const hero = document.getElementById('hero');
-
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  function finishLoad(){
-    loader.classList.add('done');
-    hero.classList.add('in');
-    setTimeout(()=> hero.classList.add('reveal'), reduceMotion ? 0 : 200);
-  }
-
-  setTimeout(()=> loaderMark.classList.add('in'), 150);
-
-  if(reduceMotion){
-    loaderPct.textContent = '100';
-    progressCircle.style.strokeDashoffset = 0;
-    setTimeout(finishLoad, 300);
-  } else {
-    const duration = 2600;
-    const start = performance.now();
-
-    function frame(now){
-      const p = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - p, 3);
-      loaderPct.textContent = Math.floor(eased * 100);
-      progressCircle.style.strokeDashoffset = CIRC * (1 - eased);
-
-      if(p < 1){
-        requestAnimationFrame(frame);
-      } else {
-        setTimeout(finishLoad, 350);
-      }
-    }
-    requestAnimationFrame(frame);
-  }
-
-  // ---------- carousel ----------
-  const slidesData = [
-    { title: 'CFDA Awards — production still' },
-    { title: 'Es Devlin × Moët, Lincoln Center' },
-    { title: 'NYFW — designer fitting' },
-    { title: 'Beauty editorial, studio' },
-    { title: 'Film still — behind the scenes' }
-  ];
-
-  const carousel = document.getElementById('carousel');
-  const dotsWrap = document.getElementById('carouselDots');
-  const countEl = document.getElementById('carouselCount');
-  let current = 0;
-  let autoTimer;
-
-  slidesData.forEach((s, i) => {
-    const slide = document.createElement('div');
-    slide.className = 'slide' + (i === 0 ? ' active' : '');
-    slide.innerHTML = `
-      <div class="slide-label">
-        <div class="slide-index">IMAGE ${String(i+1).padStart(2,'0')}</div>
-        <div class="slide-title">${s.title}</div>
-      </div>`;
-    carousel.insertBefore(slide, carousel.querySelector('.carousel-controls'));
-
-    const dot = document.createElement('button');
-    dot.className = 'cdot' + (i === 0 ? ' active' : '');
-    dot.setAttribute('aria-label', `Go to image ${i+1}`);
-    dot.addEventListener('click', () => goTo(i));
-    dotsWrap.appendChild(dot);
-  });
-
-  const slideEls = carousel.querySelectorAll('.slide');
-  const dotEls = dotsWrap.querySelectorAll('.cdot');
-
-  function render(){
-    slideEls.forEach((el,i) => el.classList.toggle('active', i === current));
-    dotEls.forEach((el,i) => el.classList.toggle('active', i === current));
-    countEl.textContent = `${String(current+1).padStart(2,'0')} — ${String(slidesData.length).padStart(2,'0')}`;
-  }
-
-  function goTo(i){
-    current = (i + slidesData.length) % slidesData.length;
-    render();
-    resetAuto();
-  }
-
-  function resetAuto(){
-    clearInterval(autoTimer);
-    if(!reduceMotion){
-      autoTimer = setInterval(() => goTo(current + 1), 4200);
-    }
-  }
-
-  document.getElementById('prevBtn').addEventListener('click', () => goTo(current - 1));
-  document.getElementById('nextBtn').addEventListener('click', () => goTo(current + 1));
-  carousel.addEventListener('mouseenter', () => clearInterval(autoTimer));
-  carousel.addEventListener('mouseleave', resetAuto);
-
-  render();
-  resetAuto();
-</script>
 </body>
 </html>
